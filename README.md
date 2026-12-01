@@ -15,6 +15,10 @@ Planned MVP:
 
 The Level 1 pilot **does not execute real returns**. Progression: baseline → shadow mode → assisted mode → controlled execution.
 
+## Quick demo
+
+Start with `docker compose up -d --build` and open `http://localhost:8000/`. See the [reproducible demo guide](docs/26-demo-guide.md) for seven validated fictional scenarios, Python setup and persistence checks. Demo evaluation date: **2026-11-01**.
+
 ## Current implementation
 
 | Milestone | Status | Delivered |
@@ -34,7 +38,7 @@ The Level 1 pilot **does not execute real returns**. Progression: baseline → s
 | Session 9 — Evidence verifier evaluation | Complete, merged; integration deferred | V3 evaluated on 20 development cases: 14 exact classifications and 3 false-supported verdicts. V3 **not approved for integration**; deferred to the end of the post-V1 backlog. |
 | Session 13 — E2E and regression validation | Complete, merged | Eight scenarios reviewed with explicit evidence scope; SQLite/API continuity regression added; 242 tests passed in Codespaces. |
 
-**Latest confirmed full test run reported:** `242 passed, 1 warning in 1.29s` in GitHub Codespaces on `main` after Session 13 was merged. This is the latest reported result, not a new test run performed during Session 14. Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
+**Confirmed main baseline:** `242 passed, 1 warning in 1.07s` after Session 14 (PR #17). Session 15 branch: `245 passed, 1 warning in 1.38s` in Codespaces. Final main regression pending. Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
 
 ## Architecture (current)
 
@@ -66,7 +70,7 @@ python -m nova
 python -m nova --demo --conversation prueba_sesion_7
 ```
 
-The CLI uses SQLite persistence in `nova_state.sqlite3` and default conversation `demo_001`. `--demo` enables fictional order verification and return recommendations, with a separate default conversation ID. Use `--conversation ID` to isolate or resume a session. Fictional orders: `83921` (audífonos, purchased 2026-10-18) and `65042` (televisor, purchased 2026-10-10). The database is ignored by Git. Type `salir` to exit.
+The CLI uses SQLite persistence in `nova_state.sqlite3` and default conversation `demo_001`. `--demo` enables fictional order verification and return recommendations, with a separate default conversation ID. Use `--conversation ID` to isolate or resume a session. Fictional orders: `83921` (audífonos, purchased 2026-10-18), `65042` (televisor, purchased 2026-10-10), and `75031` (audífonos, purchased 2026-09-15). Demo evaluation date is fixed at 2026-11-01. The database is ignored by Git. Type `salir` to exit.
 
 Optional real LLM adapter (not required for tests):
 
@@ -142,8 +146,8 @@ The fictional demo can now answer explicit policy questions with a source identi
 ## Next steps — Nova V1 closure
 
 1. **Session 13 — complete and merged:** eight E2E/regression scenarios reviewed, with the latest reported full suite on `main`: 242 passed, 1 nonblocking warning.
-2. **Session 14 — documentation consolidation in progress:** architecture documented; align README and backlog, review changes, then merge the documentation PR.
-3. **Session 15 — pending:** prepare a reproducible local portfolio demo, validate setup/scenarios and run the final suite on `main`.
+2. **Session 14 — complete and merged:** architecture and documentation consolidated (PR #17).
+3. **Session 15 — in progress:** seven manual Docker scenarios validated; [demo guide](docs/26-demo-guide.md) prepared; final PR and main regression pending.
 
 **After local V1 closure:** plan a separate **production-like cloud deployment phase** (AWS/Azure evaluation, CI/CD, security, secrets, suitable persistence, observability and cost). This is not a claim of production readiness and is not a prerequisite for the local V1 demo. **LLM evidence-verifier integration remains deferred**, subject to additional evaluation and explicit safety criteria; see [V1 backlog](docs/25-nova-v1-backlog.md).
 

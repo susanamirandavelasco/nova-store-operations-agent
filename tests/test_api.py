@@ -167,3 +167,14 @@ def test_api_uses_configured_sqlite_path(monkeypatch, tmp_path):
     )
     assert resumed.status_code == 200
     assert resumed.json()["next_step"] == "ASK_FOR_ORDER_DETAILS"
+
+
+def test_default_api_demo_clock_is_reproducible(monkeypatch, tmp_path):
+    monkeypatch.setenv("NOVA_DB_PATH", str(tmp_path / "demo.sqlite3"))
+    app = create_app()
+    assert app.state.workflow_service.evaluation_date() == date(2026, 11, 1)
+    api = TestClient(app)
+    for message in ("Quiero devolver unos audífonos", "83921", "audífonos", "Está sellado"):
+        response = api.post("/chat", json={"conversation_id": "fixed-demo", "message": message})
+        assert response.status_code == 200
+    assert "Recomendación: Elegible" in response.json()["reply"]
