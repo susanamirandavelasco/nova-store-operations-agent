@@ -1,14 +1,14 @@
 # Nova V1 — Remaining work and deferred backlog
 
-> Planning status after Session 13 merge. **V1 means a reproducible local portfolio pilot, not a production service.** All orders, policies and operational data in the demo are fictional.
+> Planning status during Session 15. **V1 means a reproducible local portfolio pilot, not a production service.** All orders, policies and operational data in the demo are fictional.
 
 ## Completed and in progress
 
 | Milestone | Status | Evidence / deliverable |
 | --- | --- | --- |
 | Session 13 — E2E regression | **Complete, merged** | Eight scenarios reviewed; reported final `main` run: **242 passed, 1 nonblocking warning** |
-| Session 14 — Architecture and documentation | **In progress** | Update `docs/05-architecture.md`, `README.md`, and this backlog; review consistency and merge documentation PR |
-| Session 15 — Reproducible local demo | **Pending** | Clear setup, scripted fictional scenarios, final portfolio summary and regression run on final `main` |
+| Session 14 — Architecture and documentation | **Complete, merged** | PR #17; 242 passed, 1 warning on main |
+| Session 15 — Reproducible local demo | **In progress** | Seven manual Docker scenarios validated; demo guide prepared; final main regression pending |
 
 ## V1 completion — remaining work (in order)
 
@@ -18,16 +18,18 @@
 - [x] Document workflow-first design, component diagram, deterministic eligibility, persistence, and limitations.
 - [x] Align README with Session 13 merged status and architecture boundaries.
 - [x] Align this backlog with the remaining local V1 work and later cloud phase.
-- [ ] Review the documentation diff for accuracy and broken references.
-- [ ] Run regression tests (documentation-only change) and merge the PR into `main`.
+- [x] Review the documentation diff for accuracy and broken references.
+- [x] Run regression tests (documentation-only change) and merge the PR into `main`.
 
 ### Session 15: Reproducible local portfolio demo
 
-- [ ] Provide a concise prerequisites/setup guide for local Python and/or Docker execution.
-- [ ] Document a small set of repeatable **fictional** chat scenarios: order corroboration, eligibility recommendation, clarification, policy citation, suspend/resume, and recovery with the same conversation ID.
-- [ ] Distinguish manual demo observations from automated test evidence; do not claim live production integrations.
-- [ ] Prepare a short portfolio narrative: business problem, architecture choices, implemented scope, measurable test evidence, and limitations.
+- [x] Provide a concise prerequisites/setup guide for local Python and/or Docker execution.
+- [x] Document a small set of repeatable **fictional** chat scenarios: order corroboration, eligibility recommendation, clarification, policy citation, suspend/resume, and recovery with the same conversation ID.
+- [x] Distinguish manual demo observations from automated test evidence; do not claim live production integrations.
+- [x] Prepare a short portfolio narrative: business problem, architecture choices, implemented scope, measurable test evidence, and limitations.
 - [ ] Verify the demo instructions and rerun the full suite on the final `main` branch; record actual results.
+
+Demo guide: [26-demo-guide.md](26-demo-guide.md). Fixed demo clock and expired-order fixture implemented. Seven manual Docker scenarios validated. Deferred usability improvement: localize UNKNOWN in the condition clarification prompt.
 
 **V1 exit criteria:** a reviewer can follow the README, start the local app, reproduce documented scenarios, and understand which features are implemented, optional or experimental. No cloud hosting or production readiness is implied.
 
