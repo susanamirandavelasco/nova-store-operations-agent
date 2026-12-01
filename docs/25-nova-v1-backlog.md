@@ -1,6 +1,6 @@
 # Nova V1 — Remaining work and deferred backlog
 
-> Planning status during Session 15. **V1 means a reproducible local portfolio pilot, not a production service.** All orders, policies and operational data in the demo are fictional.
+> Local V1 completed on December 1, 2026. **V1 means a reproducible local portfolio pilot, not a production service.** All orders, policies and operational data in the demo are fictional.
 
 ## Completed and in progress
 
@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | Session 13 — E2E regression | **Complete, merged** | Eight scenarios reviewed; reported final `main` run: **242 passed, 1 nonblocking warning** |
 | Session 14 — Architecture and documentation | **Complete, merged** | PR #17; 242 passed, 1 warning on main |
-| Session 15 — Reproducible local demo | **In progress** | Seven manual Docker scenarios validated; demo guide prepared; final main regression pending |
+| Session 15 — Reproducible local demo | **Complete, merged** | PR #18; seven manual Docker scenarios validated; main commit 535b640: 245 passed, 1 warning in 1.29s |
 
-## V1 completion — remaining work (in order)
+## V1 completion — completed work
 
 ### Session 14: Documentation consolidation
 
@@ -27,7 +27,7 @@
 - [x] Document a small set of repeatable **fictional** chat scenarios: order corroboration, eligibility recommendation, clarification, policy citation, suspend/resume, and recovery with the same conversation ID.
 - [x] Distinguish manual demo observations from automated test evidence; do not claim live production integrations.
 - [x] Prepare a short portfolio narrative: business problem, architecture choices, implemented scope, measurable test evidence, and limitations.
-- [ ] Verify the demo instructions and rerun the full suite on the final `main` branch; record actual results.
+- [x] Verify the demo instructions and rerun the full suite on the final `main` branch; record actual results.
 
 Demo guide: [26-demo-guide.md](26-demo-guide.md). Fixed demo clock and expired-order fixture implemented. Seven manual Docker scenarios validated. Deferred usability improvement: localize UNKNOWN in the condition clarification prompt.
 
