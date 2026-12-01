@@ -10,6 +10,9 @@ from nova.return_evaluator import evaluate_return
 from nova.service import WorkflowService
 
 
+DEMO_EVALUATION_DATE = date(2026, 11, 1)
+
+
 def build_service(
     *,
     demo: bool = False,
@@ -27,7 +30,7 @@ def build_service(
             repository,
             order_repository=FakeOrderRepository(),
             return_evaluator=evaluate_return,
-            evaluation_date=evaluation_date,
+            evaluation_date=evaluation_date if evaluation_date is not None else lambda: DEMO_EVALUATION_DATE,
             condition_extractor=OpenAIConditionExtractor() if llm_condition else None,
             policy_retriever=PolicyRetriever(),
         )
@@ -58,6 +61,7 @@ def main() -> None:
         print("Condition interpretation: OpenAI (API usage may incur charges)")
     if args.demo:
         print("Fictional return demo — no real orders, authorization, or execution")
+        print(f"Simulated evaluation date: {DEMO_EVALUATION_DATE.isoformat()}")
         print("Example: order 83921 (audífonos) or 65042 (televisor)")
     print(f"Conversation: {conversation_id}")
     while True:
