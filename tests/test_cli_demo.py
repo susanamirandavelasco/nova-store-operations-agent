@@ -51,3 +51,15 @@ def test_demo_clock_can_be_overridden(tmp_path):
         service.handle_message(conversation, message)
     response, _ = service.handle_message(conversation, "Está sellado")
     assert "Recomendación: No elegible" in response
+
+
+def test_demo_expired_order_is_not_eligible(tmp_path):
+    service = build_service(demo=True, db_path=str(tmp_path / "expired.sqlite3"))
+    conversation = "expired-demo"
+    for message in ("Quiero devolver unos audífonos", "75031", "audífonos"):
+        service.handle_message(conversation, message)
+    response, state = service.handle_message(conversation, "Está sellado")
+    assert "Recomendación: No elegible" in response
+    assert "47" in response
+    assert "no autoriza ni ejecuta" in response
+    assert state.next_step == Step.GET_ORDER
