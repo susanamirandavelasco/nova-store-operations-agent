@@ -28,6 +28,7 @@ class FakeOrderRepository:
         self.orders = {
             "83921": Order("83921", "audífonos", "2026-10-18", ProductCategory.ELECTRONICS),
             "65042": Order("65042", "televisor", "2026-10-10", ProductCategory.ELECTRONICS),
+            "75031": Order("75031", "audífonos", "2026-09-15", ProductCategory.ELECTRONICS),
         }
 
     def get(self, order_id: str) -> Order | None:
