@@ -4,11 +4,13 @@
 
 Nova simulates the design, implementation, testing, and evaluation of a special-purpose AI agent for **NovaRetail**, a fictional retailer. All company data, orders, and business metrics are fictitious.
 
+**Local V1 complete — December 1, 2026.** 245 automated tests passed on `main` and seven manual Docker scenarios validated. Next phase: cloud deployment discovery.
+
 ## Business problem and MVP
 
 Store employees need fast, reliable guidance on returns, warranties, and procedures. Hypothetical business objective: reduce supervisor interruptions for routine operational questions by **30%**.
 
-Planned MVP:
+Original planned MVP (see current implementation below for delivered scope):
 1. Answer policy questions using RAG and cite sources.
 2. Look up fictional orders and recommend return eligibility using deterministic rules.
 3. Clarify ambiguity and escalate unsupported or unauthorized cases.
@@ -38,7 +40,10 @@ Start with `docker compose up -d --build` and open `http://localhost:8000/`. See
 | Session 9 — Evidence verifier evaluation | Complete, merged; integration deferred | V3 evaluated on 20 development cases: 14 exact classifications and 3 false-supported verdicts. V3 **not approved for integration**; deferred to the end of the post-V1 backlog. |
 | Session 13 — E2E and regression validation | Complete, merged | Eight scenarios reviewed with explicit evidence scope; SQLite/API continuity regression added; 242 tests passed in Codespaces. |
 
-**Confirmed main baseline:** `242 passed, 1 warning in 1.07s` after Session 14 (PR #17). Session 15 branch: `245 passed, 1 warning in 1.38s` in Codespaces. Final main regression pending. Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
+| Session 14 — Documentation consolidation | Complete, merged | Architecture and roadmap aligned; PR #17 |
+| Session 15 — Reproducible local demo | Complete, merged | Fixed demo clock, seven manual Docker scenarios, demo guide; PR #18 |
+
+**Confirmed main baseline:** `245 passed, 1 warning in 1.29s` in Codespaces on December 1, 2026, at commit `535b640` (PR #18). Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
 
 ## Architecture (current)
 
@@ -143,13 +148,15 @@ The fictional demo can now answer explicit policy questions with a source identi
 - [Session 13 — E2E and regression validation](docs/22-session-13-e2e-regression.md)
 - [Nova V1 — Remaining work and deferred backlog](docs/25-nova-v1-backlog.md)
 
-## Next steps — Nova V1 closure
+- [Reproducible portfolio demo guide](docs/26-demo-guide.md)
 
-1. **Session 13 — complete and merged:** eight E2E/regression scenarios reviewed, with the latest reported full suite on `main`: 242 passed, 1 nonblocking warning.
+## Local V1 closure and next steps
+
+1. **Session 13 — complete and merged:** eight E2E/regression scenarios reviewed, with 242 tests passed at that milestone.
 2. **Session 14 — complete and merged:** architecture and documentation consolidated (PR #17).
-3. **Session 15 — in progress:** seven manual Docker scenarios validated; [demo guide](docs/26-demo-guide.md) prepared; final PR and main regression pending.
+3. **Session 15 — complete and merged:** seven manual Docker scenarios validated; [demo guide](docs/26-demo-guide.md) published; final main regression passed (245 tests).
 
-**After local V1 closure:** plan a separate **production-like cloud deployment phase** (AWS/Azure evaluation, CI/CD, security, secrets, suitable persistence, observability and cost). This is not a claim of production readiness and is not a prerequisite for the local V1 demo. **LLM evidence-verifier integration remains deferred**, subject to additional evaluation and explicit safety criteria; see [V1 backlog](docs/25-nova-v1-backlog.md).
+**Next phase:** plan a separate **production-like cloud deployment phase** (AWS/Azure evaluation, CI/CD, security, secrets, suitable persistence, observability and cost). This is not a claim of production readiness and is not a prerequisite for the local V1 demo. **LLM evidence-verifier integration remains deferred**, subject to additional evaluation and explicit safety criteria; see [V1 backlog](docs/25-nova-v1-backlog.md).
 
 ## Known limitations
 
