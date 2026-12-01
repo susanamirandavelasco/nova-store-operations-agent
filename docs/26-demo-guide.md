@@ -75,7 +75,7 @@ Stop with `docker compose down` (preserves SQLite volume). Do not use `down -v` 
 
 ## Evidence and boundaries
 
-On December 1, 2026, the developer manually validated all seven scenarios in Codespaces using the rebuilt Docker image, including API continuation after restart. The earlier outdated image was diagnosed and rebuilt. The HTML served by the rebuilt container included the simulated date. Automated evidence: 244 tests passed with one known Starlette/HTTPX deprecation warning before adding the expired-order fixture and its additional test; final exact suite output is pending recording. These observations are not production performance or reliability metrics.
+On December 1, 2026, the developer manually validated all seven scenarios in Codespaces using the rebuilt Docker image, including API continuation after restart. The earlier outdated image was diagnosed and rebuilt. The HTML served by the rebuilt container included the simulated date. Automated evidence: 245 tests passed in 1.38s on the Session 15 branch, with one known Starlette/HTTPX deprecation warning. Final main regression pending. These observations are not production performance or reliability metrics.
 
 The default demo uses deterministic workflow, lexical policy retrieval with source IDs, rule-based condition interpretation and SQLite. The optional OpenAI condition adapter is CLI-only and opt-in. Semantic retrieval and evidence-verifier experiments are not wired into the chat. Corroboration is not authentication. No live orders, production authorization, public exposure, or multi-worker concurrency guarantees. Browser refresh does not restore chat history. The clarification prompt currently exposes the English enum UNKNOWN; a localized alternative is a usability improvement.
 
