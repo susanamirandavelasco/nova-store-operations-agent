@@ -39,9 +39,9 @@ Start with `docker compose up -d --build` and open `http://localhost:8000/`. See
 | Session 8 — Policy retrieval and experiments | Complete, merged | Lexical policy retrieval integrated into chat; semantic retrieval, evidence evaluation and V1–V3 verifiers implemented as **isolated experiments**, not wired into chat. 231 tests passed in Codespaces after Session 8. |
 | Session 9 — Evidence verifier evaluation | Complete, merged; integration deferred | V3 evaluated on 20 development cases: 14 exact classifications and 3 false-supported verdicts. V3 **not approved for integration**; deferred to the end of the post-V1 backlog. |
 | Session 13 — E2E and regression validation | Complete, merged | Eight scenarios reviewed with explicit evidence scope; SQLite/API continuity regression added; 242 tests passed in Codespaces. |
-
 | Session 14 — Documentation consolidation | Complete, merged | Architecture and roadmap aligned; PR #17 |
 | Session 15 — Reproducible local demo | Complete, merged | Fixed demo clock, seven manual Docker scenarios, demo guide; PR #18 |
+| Session 16 — Cloud discovery | Complete, pending merge | AWS serverless ADR, delivery roadmap and Definition of Done; 245 tests passed in Codespaces |
 
 **Confirmed main baseline:** `245 passed, 1 warning in 1.29s` in Codespaces on December 1, 2026, at commit `535b640` (PR #18). Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
 
@@ -149,6 +149,8 @@ The fictional demo can now answer explicit policy questions with a source identi
 - [Nova V1 — Remaining work and deferred backlog](docs/25-nova-v1-backlog.md)
 
 - [Reproducible portfolio demo guide](docs/26-demo-guide.md)
+- [ADR-001 — AWS Serverless Deployment Strategy](docs/27-adr-001-serverless-deployment.md)
+- [Nova Cloud — Delivery roadmap](docs/28-cloud-delivery-roadmap.md)
 
 ## Local V1 closure and next steps
 
@@ -156,7 +158,7 @@ The fictional demo can now answer explicit policy questions with a source identi
 2. **Session 14 — complete and merged:** architecture and documentation consolidated (PR #17).
 3. **Session 15 — complete and merged:** seven manual Docker scenarios validated; [demo guide](docs/26-demo-guide.md) published; final main regression passed (245 tests).
 
-**Next phase:** plan a separate **production-like cloud deployment phase** (AWS/Azure evaluation, CI/CD, security, secrets, suitable persistence, observability and cost). This is not a claim of production readiness and is not a prerequisite for the local V1 demo. **LLM evidence-verifier integration remains deferred**, subject to additional evaluation and explicit safety criteria; see [V1 backlog](docs/25-nova-v1-backlog.md).
+**Next phase:** implement a separate **production-like AWS serverless deployment phase** (see [ADR-001](docs/27-adr-001-serverless-deployment.md) and [delivery roadmap](docs/28-cloud-delivery-roadmap.md)). This is not a claim of production readiness and is not a prerequisite for the local V1 demo. **LLM evidence-verifier integration remains deferred**, subject to additional evaluation and explicit safety criteria; see [V1 backlog](docs/25-nova-v1-backlog.md).
 
 ## Known limitations
 
