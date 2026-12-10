@@ -5,7 +5,7 @@ from typing import Callable
 
 from nova.policy_retrieval import PolicyRetriever
 from nova.orders import FakeOrderRepository
-from nova.repository import SQLiteStateRepository
+from nova.repository import SQLiteStateRepository, StateRepository
 from nova.return_evaluator import evaluate_return
 from nova.service import WorkflowService
 
@@ -19,11 +19,13 @@ def build_service(
     llm_condition: bool = False,
     db_path: str = "nova_state.sqlite3",
     evaluation_date: Callable[[], date] | None = None,
+    repository: StateRepository | None = None,
 ) -> WorkflowService:
-    """Compose adapters at the application boundary; no external services."""
+    """Compose adapters at the application boundary; default to local SQLite."""
     if llm_condition and not demo:
         raise ValueError("--llm-condition requires --demo")
-    repository = SQLiteStateRepository(db_path)
+    if repository is None:
+        repository = SQLiteStateRepository(db_path)
     if demo:
         from nova.openai_condition_extractor import OpenAIConditionExtractor
         return WorkflowService(
