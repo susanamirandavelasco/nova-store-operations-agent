@@ -4,7 +4,7 @@
 
 Nova simulates the design, implementation, testing, and evaluation of a special-purpose AI agent for **NovaRetail**, a fictional retailer. All company data, orders, and business metrics are fictitious.
 
-**Local V1 complete — December 1, 2026.** 245 automated tests passed on `main` and seven manual Docker scenarios validated. Next phase: cloud deployment discovery.
+**Local V1 complete — December 1, 2026.** 245 automated tests passed on `main` and seven manual Docker scenarios validated. Session 17: serverless adapters implemented and validated locally (270 tests); AWS deployment pending.
 
 ## Business problem and MVP
 
@@ -41,7 +41,8 @@ Start with `docker compose up -d --build` and open `http://localhost:8000/`. See
 | Session 13 — E2E and regression validation | Complete, merged | Eight scenarios reviewed with explicit evidence scope; SQLite/API continuity regression added; 242 tests passed in Codespaces. |
 | Session 14 — Documentation consolidation | Complete, merged | Architecture and roadmap aligned; PR #17 |
 | Session 15 — Reproducible local demo | Complete, merged | Fixed demo clock, seven manual Docker scenarios, demo guide; PR #18 |
-| Session 16 — Cloud discovery | Complete, pending merge | AWS serverless ADR, delivery roadmap and Definition of Done; 245 tests passed in Codespaces |
+| Session 16 — Cloud discovery | Complete, merged | AWS serverless ADR, delivery roadmap and Definition of Done; 245 tests passed in Codespaces |
+| Session 17 — Serverless readiness | Implemented, pending merge | DynamoDB repository, explicit composition, shared FastAPI factory, Mangum, simulated HTTP API v2 integration; 270 tests passed in Codespaces |
 
 **Confirmed main baseline:** `245 passed, 1 warning in 1.29s` in Codespaces on December 1, 2026, at commit `535b640` (PR #18). Docker chat, health endpoint and SQLite state continuity across container recreation were also validated. The remaining warning is a Starlette/HTTPX deprecation notice; it is not a failing test. Live OpenAI CLI checks confirmed clarification for ambiguous original packaging, `NEEDS_REVIEW` for an opened box, and `ELIGIBLE` for an explicitly sealed product. These exploratory checks are not production reliability benchmarks.
 
@@ -64,12 +65,16 @@ CLI ------------------------------+
 
 **Design principles:** language interpretation is separate from business decisions; Python corroborates order details and evaluates rules; uncertain descriptions trigger clarification instead of guesses. Nova recommends but does not approve or execute real returns. See **[Nova V1 architecture and design decisions](docs/05-architecture.md)** for the component diagram, trade-offs, boundaries and limitations.
 
+## Serverless readiness (Session 17)
+
+The AWS entry point `nova.lambda_handler.handler` composes the same FastAPI application with DynamoDB and Mangum. Local Uvicorn and Docker continue using SQLite. AWS integration is simulated with Moto and synthetic HTTP API v2 events; no AWS resources have been provisioned. See [Session 17 — Serverless readiness](docs/29-session-17-serverless-readiness.md).
+
 ## Run locally
 
 Requires Python 3.10+.
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-aws-dev.txt -r requirements-api.txt
 python -m pytest -q
 python -m nova
 python -m nova --demo --conversation prueba_sesion_7
@@ -96,7 +101,7 @@ Intent classification and product extraction in this CLI mode still use local ru
 The API reuses the existing `WorkflowService` and SQLite persistence. It uses fictional orders and rule-based condition extraction by default; **no OpenAI API key is required**.
 
 ```bash
-python -m pip install -r requirements-dev.txt -r requirements-api.txt
+python -m pip install -r requirements-aws-dev.txt -r requirements-api.txt
 python -m pytest -q
 python -m uvicorn nova.api:app --reload --host 127.0.0.1 --port 8000
 ```
@@ -151,6 +156,7 @@ The fictional demo can now answer explicit policy questions with a source identi
 - [Reproducible portfolio demo guide](docs/26-demo-guide.md)
 - [ADR-001 — AWS Serverless Deployment Strategy](docs/27-adr-001-serverless-deployment.md)
 - [Nova Cloud — Delivery roadmap](docs/28-cloud-delivery-roadmap.md)
+- [Session 17 — Serverless readiness](docs/29-session-17-serverless-readiness.md)
 
 ## Local V1 closure and next steps
 
